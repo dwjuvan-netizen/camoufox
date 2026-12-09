@@ -175,6 +175,8 @@ class _ReadableHTML(HTMLParser):
             return
         if tag in self.BLOCKS:
             self.parts.append("\n")
+        if tag == "span" and self.parts and not self.parts[-1].endswith((" ", "\n")):
+            self.parts.append(" ")
         if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
             self.parts.append("\n" + "#" * int(tag[1]) + " ")
         if tag == "li":
@@ -201,6 +203,8 @@ class _ReadableHTML(HTMLParser):
                 self.parts.append(f"]({href})")
         if tag in {"ul", "ol"} and self.lists:
             self.lists.pop()
+        if tag == "span":
+            self.parts.append(" ")
         if tag in self.BLOCKS or tag.startswith("h") and len(tag) == 2:
             self.parts.append("\n")
 
